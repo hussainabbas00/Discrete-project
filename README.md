@@ -1,3 +1,4 @@
+cat << 'EOF' > README.md
 # Finding Network Motifs in an Email Network
 
 **CS1005 – Discrete Structures (Fall 2026) Course Project**
@@ -6,23 +7,23 @@ This project looks for network motifs (over-represented three-node patterns) in 
 
 ## Group Members
 
-| Name           | Roll No. |
-|----------------|----------|
-| Hussain Abbas  | 24i-0788 |
-| Ghulam Hussain | 24i-0745 |
+| Name           | Roll No. | Section | Role         |
+|----------------|----------|---------|--------------|
+| Hussain Abbas  | 24i-0788 | A       | Group Leader |
+| Ghulam Hussain | 24i-0745 | A       | Member       |
 
 Group number: `R = 788 + 745 = 1533`
 
 ## Assigned Parameters (R = 1533)
 
-| Parameter                                  | Value                      |
-|--------------------------------------------|----------------------------|
-| Pair number (`R mod 190`)                  | 13 (top-20 indices 0 and 14) |
-| Department A                               | 14                         |
-| Department B                               | 5                          |
-| Random networks (`20 + R mod 31`)          | 34                         |
-| Swap-attempt multiplier (`5 + R mod 6`)    | 8                          |
-| Random seed                                | 1533                       |
+| Parameter                               | Value                        |
+|-----------------------------------------|------------------------------|
+| Pair number (`R mod 190`)               | 13 (top-20 indices 0 and 14) |
+| Department A                            | 14                           |
+| Department B                            | 5                            |
+| Random networks (`20 + R mod 31`)       | 34                           |
+| Swap-attempt multiplier (`5 + R mod 6`) | 8                            |
+| Random seed                             | 1533                         |
 
 ## Method
 
@@ -76,7 +77,7 @@ Take the directed 3-cycle on nodes `a, b, c` with edges `a→b`, `b→c`, `c→a
 ## Installation
 
 ```bash
-git clone https://github.com/hussainabbas00/Discrete-project.git
+git clone [https://github.com/hussainabbas00/Discrete-project.git](https://github.com/hussainabbas00/Discrete-project.git)
 cd Discrete-project
 
 # optional but recommended
@@ -128,73 +129,14 @@ Department B's only motif is **class 11 (Z ≈ 2.7)**, in which one person sends
 
 These conclusions come from comparing the real counts with the randomized networks (Z-scores), not from raw triad counts alone. For example, class 3 has the highest raw count in Department A (5,105), but it is only mildly over-represented (Z ≈ 4.3).
 
-## Hand Example for `triad_class` (T3)
-
-Take the directed 3-cycle on nodes `a, b, c` with edges `a→b`, `b→c`, `c→a`. The bits are 0:`0→1`, 1:`0→2`, 2:`1→0`, 3:`1→2`, 4:`2→0`, 5:`2→1`.
-
-- Ordering `(x0, x1, x2) = (a, b, c)`: the edges `0→1` (bit 0), `1→2` (bit 3) and `2→0` (bit 4) are present, so the code is 1 + 8 + 16 = **25**.
-- Ordering `(a, c, b)`: the edges are `0→2` (bit 1), `2→1` (bit 5) and `1→0` (bit 2), so the code is 2 + 32 + 4 = **38**.
-- The other four orderings give 25 or 38 as well (a cyclic relabelling keeps the code, a reversal gives 38).
-- The minimum over all 6 orderings is **25**, which is the 9th entry in the sorted code list `3, 6, 7, 10, 11, 15, 21, 23, 25, ...`, so the triad is **Class 9**.
-
-`triad_class(0, 1, 2, {(0,1), (1,2), (2,0)})` returns `9`.
-
-## Requirements
-
-- Python 3.9 or newer
-- `matplotlib`
-- `networkx` (used **only** in `verify_census.py` to check our T4 counts against `nx.triadic_census`, as allowed by the project statement. All triad classification, counting, randomization and Z-score code is our own.)
-
-## Installation
-
-```bash
-git clone https://github.com/hussainabbas00/Discrete-project.git
-cd Discrete-project
-
-# optional but recommended
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-
-pip install -r requirements.txt
-```
-
-## Usage
-
-Run everything from the project root, because the code imports from the `src` package.
-
-**Run the full analysis**
-
-```bash
-python -m src.main
-```
-
-This prints the project parameters, the department subgraph sizes, the triad census, the Z-scores and the motif classification. It also saves the chart to `results/motif_zscores_R1533.png`.
-
-**Verify the triad census against NetworkX**
-
-```bash
-python -m verify_census
-```
-
-This compares our census with `networkx.triadic_census` for Departments 14 and 5, and prints `All verification checks passed!` if they match.
-
-## Results
-
-The Z-score comparison chart is saved at `results/motif_zscores_R1533.png`.
-
-![Triad motif Z-scores](results/motif_zscores_R1533.png)
-
-### T8: Comparison of Department Communication
-
-Department A exhibits a more varied and pronounced motif profile than Department B. It has three significant motifs (classes 3, 8, and 13), while Department B has only one significant motif (class 11). Department A also has several anti-motifs, indicating that certain communication patterns occur significantly less often than expected under the random network model. In contrast, most triad classes in Department B are neither motifs nor anti-motifs. This suggests that Department A has more distinctively structured communication patterns, whereas Department B has fewer statistically significant patterns. These differences are identified using Z-scores from the randomized networks, rather than raw triad counts alone.
-
 ## Contributions
 
-| Member         | Work done |
-|----------------|-----------|
-| Hussain Abbas  |T1-T4 & T8 & video |
-| Ghulam Hussain |T5-T7 & video |
+| Member         | Tasks & Files                                                                                               |
+|----------------|-------------------------------------------------------------------------------------------------------------|
+| Hussain Abbas  | T1–T4 (`src/graph_utils.py`, `src/motifs.py`, `verify_census.py`), T8 interpretation, `requirements.txt`, README, video |
+| Ghulam Hussain | T5–T7 (`src/randomization.py`, `src/significance.py`, `src/visualization.py`, `src/main.py`), README cleanup, video |
 
 ## Dataset
 
 [email-Eu-core](https://snap.stanford.edu/data/email-Eu-core.html) from the Stanford SNAP collection. It is a directed network of email communication between members of a European research institution, with department labels for each node.
+EOF
