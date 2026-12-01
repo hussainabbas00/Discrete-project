@@ -10,14 +10,14 @@ from src.graph_utils import (
 from src.motifs import census, TRIAD_CODES
 
 
-# Fixed bit order from the project statement.
+# fixed bit order from the project statement
 BIT_EDGES = [
     (0, 1), (0, 2), (1, 0),
     (1, 2), (2, 0), (2, 1)
 ]
 
 
-# Map our 13 classes to NetworkX triad names.
+# map our 13 classes to NetworkX triad names
 networkx_types = []
 
 for code in TRIAD_CODES:
@@ -38,7 +38,6 @@ for code in TRIAD_CODES:
     networkx_types.append(triad_name)
 
 
-# Load the actual dataset.
 departments = load_departments(
     "data/email-Eu-core-department-labels.txt"
 )
@@ -48,17 +47,17 @@ edges = clean_edges(
 )
 
 
-# Verify Departments 14 and 5.
+# verify Departments 14 and 5
 for department_id in [14, 5]:
 
     nodes, department_edges = subgraph(
         department_id, departments, edges
     )
 
-    # Our implementation.
+    # our implementation
     our_counts = census(nodes, department_edges)
 
-    # NetworkX verification.
+    # networkX verification
     graph = nx.DiGraph()
     graph.add_nodes_from(nodes)
     graph.add_edges_from(department_edges)

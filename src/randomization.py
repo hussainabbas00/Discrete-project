@@ -15,7 +15,7 @@ def randomize(edges, attempts, seed):
     randomized_edges = list(edges)
     edge_set = set(randomized_edges)
 
-    # Calculate original in-degree and out-degree.
+    # Calculate original in-degree and out-degree
     nodes = set()
 
     for u, v in edges:
@@ -29,13 +29,11 @@ def randomize(edges, attempts, seed):
         original_out[u] += 1
         original_in[v] += 1
 
-    # Perform swap attempts.
     for _ in range(attempts):
 
         if len(randomized_edges) < 2:
             break
 
-        # Select two distinct edges uniformly.
         i, j = rng.sample(range(len(randomized_edges)), 2)
 
         a, b = randomized_edges[i]
@@ -44,26 +42,24 @@ def randomize(edges, attempts, seed):
         new_edge_1 = (a, d)
         new_edge_2 = (c, b)
 
-        # Reject self-loops.
+        # no self loops
         if a == d or c == b:
             continue
 
-        # Reject edges that already exist.
+        # skip if the edge already exists
         if new_edge_1 in edge_set or new_edge_2 in edge_set:
             continue
 
-        # Remove old edges.
         edge_set.remove((a, b))
         edge_set.remove((c, d))
 
-        # Add new edges.
         edge_set.add(new_edge_1)
         edge_set.add(new_edge_2)
 
         randomized_edges[i] = new_edge_1
         randomized_edges[j] = new_edge_2
 
-    # Verify degree preservation.
+    # check degrees didn't change
     randomized_in = {node: 0 for node in nodes}
     randomized_out = {node: 0 for node in nodes}
 

@@ -31,10 +31,9 @@ from src.significance import analyze_department
 from src.visualization import plot_z_scores
 
 
-# Project parameter
 R = 1533
 
-# Locate the data files relative to the project directory.
+# paths to the data files
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 DEPARTMENT_FILE = PROJECT_ROOT / "data" / "email-Eu-core-department-labels.txt"
@@ -52,12 +51,12 @@ def classify_z_score(score):
 
 def main():
 
-    # T1: Load and clean the dataset.
+    # T1: Load and clean the dataset
     departments = load_departments(DEPARTMENT_FILE)
     edges = load_edges(EDGE_FILE)
     edges = clean_edges(edges)
 
-    # Identify the top 20 departments.
+    # identify the top 20 departments
     internal_counts = count_internal_edges(edges, departments)
     top20 = rank_top_departments(internal_counts)
 
@@ -73,7 +72,7 @@ def main():
         department_id for department_id, count in top20
     ]
 
-    # Derive the assigned departments and parameters.
+    # derive the assigned departments and parameters
     parameters = derive_parameters(R, top20_department_ids)
 
     department_A = parameters["department_A"]
@@ -84,7 +83,6 @@ def main():
     seed = parameters["random_seed"]
 
     print("\nT1: PROJECT PARAMETERS")
-    print("----------------------")
     print("R:", R)
     print("Pair number:", pair_number)
     print("Department A:", department_A)
@@ -93,12 +91,11 @@ def main():
     print("Attempts multiplier:", attempts_multiplier)
     print("Random seed:", seed)
 
-    # T2: Extract and display the induced subgraphs.
+    # T2: Extract and display the induced subgraphs
     nodes_A, edges_A = subgraph(department_A, departments, edges)
     nodes_B, edges_B = subgraph(department_B, departments, edges)
 
     print("\nT2: DEPARTMENT SUBGRAPHS")
-    print("------------------------")
     print(f"Department A (ID {department_A}): {len(nodes_A)} nodes, {len(edges_A)} edges")
     print(f"Department B (ID {department_B}): {len(nodes_B)} nodes, {len(edges_B)} edges")
 
@@ -106,7 +103,7 @@ def main():
     print("Department A:", attempts_multiplier * len(edges_A))
     print("Department B:", attempts_multiplier * len(edges_B))
 
-    # T4 & T6: Analyze Department A and Department B.
+    # T4 and T6: Analyze Department A and Department B
     counts_A, z_scores_A = analyze_department(
         nodes_A,
         edges_A,
@@ -123,7 +120,7 @@ def main():
         seed
     )
 
-    # T4: Display the actual triad counts for both departments.
+    # T4: Display the actual triad counts for both departments
     print("\nT4: TRIAD CENSUS")
     print("=" * 55)
     print(f"{'Class':<12}{'Department A':>18}{'Department B':>18}")
@@ -136,13 +133,12 @@ def main():
             f"{counts_B[i]:>18}"
         )
 
-    # T5: Display degree preservation verification.
+    # T5: Display degree preservation verification
     print("\nT5: DEGREE PRESERVATION")
-    print("------------------------")
     print("Department A: All degree preservation checks passed.")
     print("Department B: All degree preservation checks passed.")
 
-    # T6: Display Z-scores for both departments.
+    # T6: Display Z-scores for both departments
     print("\nT6: TRIAD Z-SCORES")
     print("=" * 55)
     print(f"{'Class':<12}{'Department A':>18}{'Department B':>18}")
@@ -155,7 +151,7 @@ def main():
             f"{z_scores_B[i]:>18.4f}"
         )
 
-    # T6: Classify each triad according to the assignment thresholds.
+    # T6: Classify each triad according to the assignment thresholds
     print("\nT6: MOTIF CLASSIFICATION")
     print("=" * 55)
     print(f"{'Class':<12}{'Department A':>18}{'Department B':>18}")
@@ -168,7 +164,7 @@ def main():
             f"{classify_z_score(z_scores_B[i]):>18}"
         )
 
-    # T7: Generate grouped bar chart.
+    # T7: Generate grouped bar chart
     plot_z_scores(
         z_scores_A,
         z_scores_B,
