@@ -38,12 +38,12 @@ def clean_edges(edges):
 
     for u, v in edges:
 
-        # Remove self-loops
+        # remove self-loops
         if u == v:
             self_loops += 1
             continue
 
-        # Remove duplicate edges
+        # remove duplicate edges
         if (u, v) in seen_edges:
             duplicates += 1
             continue
@@ -61,11 +61,10 @@ def clean_edges(edges):
 def count_internal_edges(edges, departments):
     internal_counts = {}
 
-    # Initialize the count for every department
     for department in departments.values():
         internal_counts[department] = 0
 
-    # Count edges whose endpoints belong to the same department
+    # count edges whose endpoints belong to the same department
     for u, v in edges:
         department_u = departments[u]
         department_v = departments[v]
@@ -86,22 +85,19 @@ def rank_top_departments(internal_counts):
 
 def derive_parameters(R, top20_department_ids):
 
-    # Generate all 190 pairs in lexicographic order
+    # all 190 pairs in order
     pairs = [
         (i, j)
         for i in range(20)
         for j in range(i + 1, 20)
     ]
 
-    # Find our assigned pair
     pair_number = R % 190
     i, j = pairs[pair_number]
 
-    # Find the actual department IDs
     department_A = top20_department_ids[i]
     department_B = top20_department_ids[j]
 
-    # Calculate randomization settings
     number_of_networks = 20 + (R % 31)
     attempts_multiplier = 5 + (R % 6)
 
@@ -117,14 +113,13 @@ def derive_parameters(R, top20_department_ids):
 
 def subgraph(department_id, departments, edges):
 
-    # Get all nodes belonging to this department
     department_nodes = {
         node
         for node, department in departments.items()
         if department == department_id
     }
 
-    # Keep only edges with both endpoints in this department
+    # keep only edges with both endpoints in this department
     department_edges = [
         (u, v)
         for u, v in edges
